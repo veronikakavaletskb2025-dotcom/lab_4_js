@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV</title>
+
+    <!-- 1. External CSS: основні стилі сторінки -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- 2. Internal CSS: стилі тільки для цієї сторінки -->
+    <style>
+        .badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.18);
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+    </style>
+
+    <!-- Лабораторна №4: JavaScript (defer — скрипт виконається після побудови DOM) -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header id="page-header" class="header">
+        <button id="theme-toggle" class="theme-toggle" type="button">🌙 Нічна тема</button>
+        <h1>Veronika Kavalets CV</h1>
+        <h2>Cybersecurity Student</h2>
+        <span class="badge">Lviv Polytechnic · KB-205</span>
+    </header>
+
+    <main class="layout">
+        <aside class="card sidebar">
+            <h3>Skills:</h3>
+            <ul class="skills">
+                <li>Python</li>
+                <li>HTML</li>
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>Cybersecurity</li>
+                <li>Linux Basics</li>
+                <li>SQL Basics</li>
+                <li>Object-Oriented Programming</li>
+                <li>Problem Solving</li>
+                <li>Teamwork</li>
+            </ul>
+        </aside>
+
+        <div class="content">
+            <section class="card">
+                <h3>Education:</h3>
+                <p>Student of Cybersecurity</p>
+                <p>Computer Science and Information Security</p>
+            </section>
+
+            <section class="card">
+                <h3>Experience:</h3>
+                <p>
+                    <b>Student Projects</b> — Developing Python projects and
+                    completing cybersecurity laboratory assignments.
+                </p>
+                <p>
+                    <b>Academic Experience</b> — Working with Python, Git, GitHub,
+                    HTML, and basic cybersecurity tools.
+                </p>
+            </section>
+
+            <section class="card" id="projects">
+                <h3>Projects:</h3>
+                <p>
+                    <b>Cybersecurity Python Labs</b> — Python projects focused on
+                    cybersecurity, password security, hashing, and data analysis.
+                </p>
+                <p>
+                    <b>Web Development</b> — Creating web pages using HTML and
+                    learning modern web development technologies.
+                </p>
+                <p>
+                    <b>GitHub Projects</b> — Working with Git and GitHub to manage
+                    and publish programming projects.
+                </p>
+            </section>
+
+            <!-- Завдання 2: відгуки, отримані із сервера (Fetch API) -->
+            <section class="card" id="reviews">
+                <h3>Reviews from employers:</h3>
+                <p id="reviews-status" class="muted">Завантаження відгуків...</p>
+                <div id="reviews-list" class="reviews"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-row">
+            <!-- 3. Inline CSS: один стиль прямо в атрибуті style -->
+            <p style="font-weight: 600; letter-spacing: 0.03em;"><b>Phone:</b> +380 96 44 74 149</p>
+
+            <a href="https://github.com/veronikakavaletskb2025-dotcom" target="_blank">
+                GitHub
+            </a>
+        </div>
+
+        <!-- Завдання 1: системна інформація з localStorage -->
+        <div class="system-info">
+            <h4>Інформація про систему (з localStorage):</h4>
+            <ul id="system-info"></ul>
+        </div>
+    </footer>
+
+    <!-- Завдання 3: модальне вікно з формою зворотного зв'язку -->
+    <div id="modal" class="modal-overlay" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button id="modal-close" class="modal-close" type="button" aria-label="Закрити">×</button>
+            <h3 id="modal-title">Зв'яжіться зі мною</h3>
+
+            <!-- Форма надсилається через Formspree (ендпойнт моєї форми) -->
+            <form class="contact-form" action="https://formspree.io/f/moedgpwz" method="POST">
+                <label>
+                    Ім'я
+                    <input type="text" name="name" required>
+                </label>
+                <label>
+                    Email
+                    <input type="email" name="email" required>
+                </label>
+                <label>
+                    Номер телефону
+                    <input type="tel" name="phone" required>
+                </label>
+                <label>
+                    Повідомлення
+                    <textarea name="message" rows="4" required></textarea>
+                </label>
+                <button type="submit" class="btn">Надіслати</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
